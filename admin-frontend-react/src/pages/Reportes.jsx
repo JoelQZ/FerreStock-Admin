@@ -3,6 +3,7 @@ import { listarTurnos, listarVentas, obtenerReporteVentas } from '../api/reporte
 import Aviso from '../components/Aviso'
 import Buscador from '../components/Buscador'
 import Encabezado from '../components/Encabezado'
+import GraficosPago from '../components/GraficosPago'
 import Icono from '../components/Icono'
 import Kpi from '../components/Kpi'
 import Tarjeta from '../components/Tarjeta'
@@ -171,18 +172,7 @@ export default function Reportes() {
             <p className="vacio">No hay ventas en el periodo seleccionado.</p>
           ) : (
             <div className="desglose">
-              <div className="desglose__barra" role="img" aria-label="Proporción de ventas por tipo de pago">
-                {metodos.map((fila) => (
-                  <span
-                    key={fila.metodo}
-                    style={{
-                      width: `${totalMetodos ? (Number(fila.total) / totalMetodos) * 100 : 0}%`,
-                      background: colorMetodo(fila.metodo),
-                    }}
-                    title={`${fila.metodo}: ${formatearSoles(fila.total)}`}
-                  />
-                ))}
-              </div>
+              <GraficosPago metodos={metodos} />
               <ul className="desglose__lista">
                 {metodos.map((fila) => (
                   <li key={fila.metodo}>

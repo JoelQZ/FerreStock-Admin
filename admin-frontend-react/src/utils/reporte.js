@@ -83,6 +83,24 @@ export function generarCsv(reporte, ventas) {
   return '﻿' + filas.map((fila) => fila.map(celdaCsv).join(';')).join('\r\n')
 }
 
+export function generarCsvCompra(predicciones) {
+  const filas = [
+    ['Lista de compra sugerida FerreStock'],
+    [],
+    ['Codigo', 'Producto', 'Stock actual', 'Stock minimo', 'Demanda diaria', 'Se agota en (dias)', 'Comprar'],
+    ...predicciones.map((item) => [
+      item.producto_codigo,
+      item.producto_nombre,
+      item.stock_actual,
+      item.stock_minimo,
+      item.demanda_estimada,
+      item.dias_para_agotarse,
+      item.cantidad_sugerida,
+    ]),
+  ]
+  return '﻿' + filas.map((fila) => fila.map(celdaCsv).join(';')).join('\r\n')
+}
+
 export function descargarArchivo(contenido, nombre, tipo) {
   const url = URL.createObjectURL(new Blob([contenido], { type: tipo }))
   const enlace = document.createElement('a')
