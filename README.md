@@ -1,5 +1,7 @@
 # FerreStock
 
+> **Despliegue en un servidor** (Vercel + Render + Aiven), con diagrama de arquitectura, MER y Gantt: ver [DESPLIEGUE.md](DESPLIEGUE.md).
+
 Sistema web y móvil de **punto de venta (POS) e inventario** para una ferretería en Perú: ventas con IGV 18 %, pagos con Efectivo, Yape y Plin, boletas y facturas, control de stock, cierre de caja, reportes y predicción de reposición con IA.
 
 Proyecto Integrador · 4.º ciclo · **Tecsup** · Diseño y Desarrollo de Software · 2026-2
